@@ -1,0 +1,58 @@
+<div class="flex flex-col space-y-6 h-full text-sm">
+  <!-- Grid Size -->
+  <div>
+    <label for="gridSize" class="block text-lg font-semibold mb-3 text-purple-300">Grid Size</label>
+    <div class="flex items-center space-x-3 bg-gray-700 p-2 rounded-lg">
+      <input 
+        id="gridSize" 
+        type="range" 
+        min="8" 
+        max="64" 
+        step="8" 
+        [value]="gridSize()"
+        (input)="onGridSizeChange($event)"
+        class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer accent-purple-500">
+      <span class="font-mono text-lg w-16 text-center">{{ gridSize() }}x{{ gridSize() }}</span>
+    </div>
+  </div>
+
+  <!-- Image Upload -->
+  <div>
+    <h3 class="text-lg font-semibold mb-3 text-purple-300">Reference Image</h3>
+    <div class="p-2 bg-gray-700 rounded-lg">
+      <div class="w-full aspect-square bg-gray-800 rounded flex items-center justify-center mb-3 border-2 border-gray-600">
+        @if (previewUrl()) {
+          <img [src]="previewUrl()" alt="Image preview" class="max-w-full max-h-full object-contain">
+        } @else {
+          <span class="text-gray-500 text-center p-4">Upload an image to use AI features</span>
+        }
+      </div>
+      <label for="imageUpload" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 cursor-pointer focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-offset-gray-800 focus-within:ring-purple-500">
+         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+        </svg>
+        <span>Upload Image</span>
+      </label>
+      <input id="imageUpload" type="file" class="hidden" (change)="onFileSelected($event)" accept="image/png, image/jpeg">
+    </div>
+  </div>
+
+  <!-- AI Actions -->
+  <div>
+    <h3 class="text-lg font-semibold mb-3 text-purple-300">Gemini AI Tools</h3>
+    <div class="flex flex-col space-y-3">
+       <button (click)="onGeneratePalette()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 disabled:bg-gray-500 disabled:cursor-not-allowed" [disabled]="!previewUrl()">
+         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+         </svg>
+        <span>Generate Palette</span>
+      </button>
+       <button (click)="onAIPixelate()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 disabled:bg-gray-500 disabled:cursor-not-allowed" [disabled]="!previewUrl()">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707.707M12 21v-1" />
+          </svg>
+        <span>AI Pixelate</span>
+      </button>
+    </div>
+  </div>
+</div>

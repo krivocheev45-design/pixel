@@ -1,0 +1,5 @@
+{
+  "name": "AI Pixel Art Studio",
+  "description": "An AI-powered pixel art editor. Upload an image, get an AI-suggested color palette, and create stunning pixel art with the help of Gemini.",
+  "requestFramePermissions": []
+}

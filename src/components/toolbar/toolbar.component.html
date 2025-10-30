@@ -1,0 +1,41 @@
+<div class="flex flex-col space-y-6 h-full">
+  <!-- Color Palette -->
+  <div>
+    <h3 class="text-lg font-semibold mb-3 text-purple-300">Palette</h3>
+    <div class="grid grid-cols-4 gap-2">
+      @for (color of palette(); track color) {
+        <button 
+          class="w-full aspect-square rounded-md cursor-pointer border-2 transition-transform duration-150 focus:outline-none focus:ring-2 focus:ring-purple-400"
+          [style.background-color]="color"
+          [class.border-purple-400]="selectedColor() === color"
+          [class.border-gray-600]="selectedColor() !== color"
+          [class.scale-110]="selectedColor() === color"
+          [class.hover:border-purple-500]="selectedColor() !== color"
+          (click)="onColorSelect(color)">
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Selected Color -->
+  <div>
+    <h3 class="text-lg font-semibold mb-3 text-purple-300">Selected</h3>
+     <div class="flex items-center space-x-3 p-2 bg-gray-700 rounded-lg">
+        <div class="w-10 h-10 rounded-md border-2 border-gray-500" [style.background-color]="selectedColor()"></div>
+        <span class="font-mono text-lg">{{ selectedColor() }}</span>
+      </div>
+  </div>
+  
+  <div class="flex-grow"></div>
+
+  <!-- Actions -->
+  <div>
+     <h3 class="text-lg font-semibold mb-3 text-purple-300">Actions</h3>
+     <button (click)="onClearCanvas()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-red-500">
+       <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm4 0a1 1 0 012 0v6a1 1 0 11-2 0V8z" clip-rule="evenodd" />
+        </svg>
+        <span>Clear Canvas</span>
+     </button>
+  </div>
+</div>

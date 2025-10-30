@@ -1,0 +1,12 @@
+<div class="bg-gray-700 shadow-2xl rounded-lg p-2" style="image-rendering: pixelated;">
+  <canvas 
+    #pixelCanvas 
+    class="cursor-crosshair rounded max-w-full max-h-full"
+    (mousedown)="onMouseDown($event)"
+    (mouseup)="onMouseUp()"
+    (mousemove)="onMouseMove($event)"
+    (mouseleave)="onMouseLeave()"
+    (contextmenu)="$event.preventDefault()"
+    >
+  </canvas>
+</div>
